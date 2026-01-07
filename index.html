@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Date 2026 | सरकारी परीक्षा कैलेंडर & Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="सभी सरकारी परीक्षाओं (UPSC, SSC, Banking, Railway) की सटीक तारीखें और बचा हुआ समय जानें।">
+  <style>
+    :root {
+      --primary: #1e40af;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+    }
+    body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+    .header { background: var(--primary); color: white; padding: 40px 20px; text-align: center; }
+    .header h1 { margin: 0; font-size: 28px; }
+    .header p { opacity: 0.9; margin-top: 10px; }
+
+    .container { max-width: 800px; margin: -30px auto 40px auto; padding: 0 15px; }
+    .search-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    select {
+      width: 100%; padding: 15px; font-size: 18px; border: 2px solid #ddd;
+      border-radius: 10px; appearance: none; cursor: pointer;
+    }
+
+    .result-section { display: none; margin-top: 30px; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin: 20px 0; }
+    .timer-card { background: var(--primary); color: white; padding: 15px; border-radius: 10px; text-align: center; }
+    .timer-card span { display: block; font-size: 24px; font-weight: bold; }
+
+    .info-card { background: white; padding: 25px; border-radius: 12px; border-left: 6px solid var(--accent); margin-top: 20px; }
+    footer { text-align: center; padding: 40px; color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📅 Exam Date Checker 2026</h1>
+  <p>लेटेस्ट सरकारी परीक्षाओं की तारीखें और बचा हुआ समय</p>
+</div>
+
+<div class="container">
+  <div class="search-card">
+    <label><b>अपना एग्जाम चुनें:</b></label>
+    <select id="examSelector" onchange="updateExam()">
+      <option value="">-- Exam Select करें --</option>
+      <option value="upsc">UPSC Prelims 2026</option>
+      <option value="ssc_cgl">SSC CGL 2026</option>
+      <option value="neet_ug">NEET UG 2026</option>
+      <option value="jee_main">JEE Main 2026</option>
+      <option value="sbi_po">SBI PO 2026</option>
+    </select>
+
+    <div id="resultArea" class="result-section">
+      <h2 id="examTitle"></h2>
+      <p id="examDateText"></p>
+
+      <div class="countdown-grid">
+        <div class="timer-card"><span id="days">00</span>Days</div>
+        <div class="timer-card"><span id="hours">00</span>Hours</div>
+        <div class="timer-card"><span id="minutes">00</span>Minutes</div>
+      </div>
+
+      <div class="info-card">
+        <p id="infoDesc"></p>
+        <a id="officialLink" target="_blank">Official Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 ExamCountdown.in</footer>
+
+<script>
+const examDatabase = {
+  upsc: { name: "UPSC Prelims 2026", date: "2026-05-31T09:00:00", desc: "UPSC Civil Services Prelims Exam", link: "https://upsc.gov.in" },
+  ssc_cgl: { name: "SSC CGL 2026", date: "2026-09-10T10:00:00", desc: "SSC Combined Graduate Level Exam", link: "https://ssc.nic.in" },
+  neet_ug: { name: "NEET UG 2026", date: "2026-05-03T14:00:00", desc: "Medical Entrance Exam", link: "https://neet.nta.nic.in" },
+  jee_main: { name: "JEE Main 2026", date: "2026-01-24T09:00:00", desc: "Engineering Entrance Exam", link: "https://jeemain.nta.nic.in" },
+  sbi_po: { name: "SBI PO 2026", date: "2026-11-15T10:00:00", desc: "Bank PO Exam", link: "https://sbi.co.in/careers" }
+};
+
+let timer;
+function updateExam() {
+  const key = examSelector.value;
+  if (!key) return;
+  const exam = examDatabase[key];
+  examTitle.innerText = exam.name;
+  examDateText.innerText = "Exam Date: " + new Date(exam.date).toDateString();
+  infoDesc.innerText = exam.desc;
+  officialLink.href = exam.link;
+  resultArea.style.display = "block";
+
+  clearInterval(timer);
+  timer = setInterval(() => {
+    const diff = new Date(exam.date) - new Date();
+    days.innerText = Math.floor(diff / (1000*60*60*24));
+    hours.innerText = Math.floor((diff / (1000*60*60)) % 24);
+    minutes.innerText = Math.floor((diff / (1000*60)) % 60);
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
